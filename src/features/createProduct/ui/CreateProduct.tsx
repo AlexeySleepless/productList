@@ -80,6 +80,11 @@ export const CreateProduct: React.FunctionComponent<IСreateProductProps> = ({
                             label: inputRef.current?.value ?? '',
                         }));
                     }}
+                    onKeyDown={event => {
+                        if (event.key === 'Enter') {
+                            inputRef.current?.blur();
+                        }
+                    }}
                 />
                 <ProductTypeAutocomplete
                     productType={data.type}
@@ -99,7 +104,7 @@ export const CreateProduct: React.FunctionComponent<IСreateProductProps> = ({
                     }}
                 >
                     <ProductImportance
-                        productImprotance={data.important}
+                        productImportance={data.important}
                         applyNewImportance={(value: boolean) => {
                             setData(data => ({
                                 ...data,
