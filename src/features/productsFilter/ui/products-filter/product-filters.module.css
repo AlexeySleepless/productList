@@ -1,0 +1,23 @@
+.filtersVars{
+    --indent: 10px;
+    --color-value:25, 108, 210;
+}
+
+.zeroHeight{
+    height: 0;
+}
+
+.chipContainer{
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    clip-path: border-box;
+}
+
+.filtersContainer{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: var(--indent);
+    min-height: 0;
+}

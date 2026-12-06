@@ -21,7 +21,7 @@ export const useLastError = (initDelay?: number) => {
             }
             timerIdRef.current = setTimeout(closeError, delay);
         },
-        [delay],
+        [delay, closeError],
     );
     return {
         openFlag: openError,

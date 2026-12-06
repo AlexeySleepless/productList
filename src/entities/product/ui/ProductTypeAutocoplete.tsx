@@ -7,6 +7,7 @@ import {
 } from '@mui/material';
 import { useRef, useState } from 'react';
 import { useUnicTypes } from '../lib/useUnicTypes';
+import { useModalHistory } from '@shared/lib';
 
 interface IProductTypeAutocompleteProps extends ButtonBaseProps {
     productType?: string;
@@ -36,14 +37,19 @@ export const ProductTypeAutocomplete: React.FunctionComponent<
 
         const type = inputRef.current.value;
 
-        if (type == initType || +type == 0) {
-            setLocalType(initType);
+        if (type == initType) {
             return;
         }
-
-        setLocalType(type);
-        applyNewType?.(type);
+        const newType = type.trim();
+        setLocalType(newType);
+        applyNewType?.(newType);
     };
+
+    const closeFn = () => {
+        setOpen(false);
+    };
+
+    useModalHistory(closeFn);
 
     return (
         <>
@@ -72,9 +78,7 @@ export const ProductTypeAutocomplete: React.FunctionComponent<
             <Drawer
                 open={open}
                 anchor="top"
-                onClose={() => {
-                    setOpen(false);
-                }}
+                onClose={closeFn}
                 sx={{
                     '& .MuiDrawer-paper': {
                         p: 2,

@@ -8,7 +8,7 @@ interface StoredProducts {
     products: IProduct[];
 }
 
-const seedProducts: IProduct[] = [
+export const seedProducts: IProduct[] = [
     {
         id: 1,
         label: 'Молоко',
@@ -132,24 +132,22 @@ const seedProducts: IProduct[] = [
 ];
 
 function readProducts(): IProduct[] {
-    const raw = localStorage.getItem(STORAGE_KEY);
-
-    if (raw === null) {
-        writeProducts(seedProducts);
-        return [...seedProducts];
-    }
-
     try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (raw === null) {
+            return [];
+        }
         const document = JSON.parse(raw) as Partial<StoredProducts>;
         if (
             document.version !== STORAGE_VERSION ||
             !Array.isArray(document.products)
         ) {
-            return [...seedProducts];
+            return [];
         }
         return document.products;
     } catch {
-        return [...seedProducts];
+        throw new Error('localstorage не доступен');
     }
 }
 
@@ -161,18 +159,16 @@ function writeProducts(products: IProduct[]): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(document));
 }
 
-const wait = (ms: number): Promise<void> =>
+export const wait = (ms: number): Promise<void> =>
     new Promise(resolve => {
         setTimeout(resolve, ms);
     });
 
 export async function getProducts(): Promise<IProduct[]> {
-    await wait(1000);
     return readProducts();
 }
 
 export async function updateProduct(data: IProduct): Promise<void> {
-    await wait(2000);
     const products = readProducts();
     const index = products.findIndex(product => product.id === data.id);
     if (index === -1) {
@@ -183,7 +179,6 @@ export async function updateProduct(data: IProduct): Promise<void> {
 }
 
 export async function deleteProduct(id: number): Promise<void> {
-    await wait(2000);
     const products = readProducts();
     const next = products.filter(product => product.id !== id);
     if (next.length === products.length) {
@@ -193,7 +188,6 @@ export async function deleteProduct(id: number): Promise<void> {
 }
 
 export async function createProduct(data: IProduct): Promise<void> {
-    await wait(2000);
     const products = readProducts();
     products.push(data);
     writeProducts(products);

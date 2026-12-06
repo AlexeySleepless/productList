@@ -4,7 +4,7 @@ import { Divider, Paper, Typography } from '@mui/material';
 import React from 'react';
 import { MemoCheckedProduct } from './MemoCheckedProduct';
 import { MemoUncheckedProduct } from './MemoUncheckedProduct';
-import { reverseMap } from '@shared/lib/restUtils';
+import { reverseMap } from '@shared/lib';
 import { useTriggerContext } from '../lib/triggerContext';
 
 interface IProductsListProps {

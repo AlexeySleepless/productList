@@ -1,11 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { IControls } from './types';
+import { assignTruthy } from '@shared/lib';
 
-interface State {
-    searchQuery: string;
-}
-
-const initialState: State = {
+const initialState: IControls = {
     searchQuery: '',
+    filters: {},
 };
 
 export const productsControlSlice = createSlice({
@@ -14,6 +13,17 @@ export const productsControlSlice = createSlice({
     reducers: {
         setSearchQuery(state, action: PayloadAction<string>) {
             state.searchQuery = action.payload.trim();
+        },
+        setFilters(state, action: PayloadAction<IControls['filters']>) {
+            const newFilters: IControls['filters'] = {};
+            const potentialFilters = action.payload;
+            const filterKeys = Object.keys(potentialFilters) as Array<
+                keyof IControls['filters']
+            >;
+            for (const key of filterKeys) {
+                assignTruthy(potentialFilters, newFilters, key);
+            }
+            state.filters = newFilters;
         },
     },
 });

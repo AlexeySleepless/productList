@@ -15,7 +15,7 @@ export function useDebounce<T extends (...args: never[]) => unknown>(
         return () => clearTimeout(timeoutRef.current);
     }, []);
 
-    const a = useCallback(
+    const debounceFn = useCallback(
         (...args: Parameters<T>) => {
             clearTimeout(timeoutRef.current);
             timeoutRef.current = setTimeout(() => {
@@ -25,5 +25,5 @@ export function useDebounce<T extends (...args: never[]) => unknown>(
         [delay],
     );
 
-    return a;
+    return debounceFn;
 }

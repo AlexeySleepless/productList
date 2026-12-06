@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Box } from '@mui/material';
 import { productsApi, type IProduct } from '@entities/product';
 import { useLastError, useManageModal } from '@shared/lib/uiUtils';
@@ -12,15 +12,19 @@ import {
 } from '@widgets/productsList';
 import { useAppSelector } from '@shared/lib/store';
 import { ProductsControl } from '@widgets/productsControls';
-import { getPresetSearchFunc } from '@features/productsSearch';
+import { searchFunc } from '@features/productsSearch';
+import { productFiltration } from '@features/productsFilter';
 
 export const ProductsPage: React.FunctionComponent = () => {
     const searchQuery = useAppSelector(
         state => state.productsControlReducer.searchQuery,
     );
+    const filters = useAppSelector(
+        state => state.productsControlReducer.filters,
+    );
 
-    const { data } = productsApi.useFetchAllProductsQuery('', {
-        selectFromResult: ({ data }) => ({ data }),
+    const { data, error } = productsApi.useFetchAllProductsQuery('', {
+        selectFromResult: ({ data, error }) => ({ data, error }),
     });
 
     const { order } = data ?? { order: [] };
@@ -28,6 +32,12 @@ export const ProductsPage: React.FunctionComponent = () => {
     const { openFlag, errorMessage, closeError, triggerError } = useLastError();
     const { open, message, triggerConfirm, confirmAction, closeConfirm } =
         useManageModal();
+
+    useEffect(() => {
+        if (error) {
+            triggerError(String(error));
+        }
+    }, [error, triggerError]);
 
     const triggerContextData = useMemo<ITriggerContext>(
         () => ({
@@ -38,9 +48,13 @@ export const ProductsPage: React.FunctionComponent = () => {
     );
 
     const [checked, unchecked] = useMemo<[IProduct[], IProduct[]]>(() => {
-        const searchFn = getPresetSearchFunc(searchQuery);
-        return checkedSplit(order, searchFn);
-    }, [order, searchQuery]);
+        const filterOrder = order.filter(
+            product =>
+                searchFunc(product, searchQuery) &&
+                productFiltration(product, filters),
+        );
+        return checkedSplit(filterOrder);
+    }, [order, searchQuery, filters]);
 
     return (
         <Box
@@ -68,12 +82,7 @@ export const ProductsPage: React.FunctionComponent = () => {
             />
             <ProductsControl />
             <TriggerContext.Provider value={triggerContextData}>
-                <ProductsList
-                    {...{
-                        checked,
-                        unchecked,
-                    }}
-                />
+                <ProductsList checked={checked} unchecked={unchecked} />
             </TriggerContext.Provider>
         </Box>
     );

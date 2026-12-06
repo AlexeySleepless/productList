@@ -11,6 +11,7 @@ import type { TNewProduct } from '../model/types';
 import { createInitData } from '../lib/createInitData';
 import { createNewProduct } from '../lib/createNewProduct';
 import { CreateProductInList } from './CreateProductInList';
+import { useModalHistory } from '@shared/lib';
 
 interface IСreateProductProps {
     triggerError?: (arg: string) => void;
@@ -48,17 +49,20 @@ export const CreateProduct: React.FunctionComponent<IСreateProductProps> = ({
             inputRef.current?.focus();
         }, 200);
     };
+
+    const closeFn = () => {
+        //сбрасываем введенные данные
+        setData(createInitData());
+        setOpen(false);
+    };
+    useModalHistory(closeFn);
     return (
         <>
             <CreateProductInList onClick={showDrawer} label={label} />
             <Drawer
                 open={open}
                 anchor="bottom"
-                onClose={() => {
-                    //сбрасываем введенные данные
-                    setData(createInitData());
-                    setOpen(false);
-                }}
+                onClose={closeFn}
                 sx={{
                     '& .MuiDrawer-paper': {
                         p: 2,
@@ -124,7 +128,7 @@ export const CreateProduct: React.FunctionComponent<IСreateProductProps> = ({
                 </Box>
 
                 <Button
-                    variant="outlined"
+                    variant="contained"
                     onClick={() => {
                         addProduct();
                     }}

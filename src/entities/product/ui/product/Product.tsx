@@ -60,7 +60,7 @@ export const Product: React.FunctionComponent<IProductProps> = ({
             </Collapse>
         );
     }
-    console.log('rerender', product.label);
+    //console.log('rerender', product.label);
     return (
         <li className={classes.li}>
             {product.isChecked || <ProductMarks product={product} />}
