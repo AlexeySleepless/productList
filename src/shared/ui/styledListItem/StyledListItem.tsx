@@ -1,5 +1,5 @@
 import { type ListItemProps } from '@mui/material';
-import classes from './styledListItem.module.css';
+import classes from './styled-list-item.module.css';
 
 export const StyledListItem: React.FunctionComponent<ListItemProps> = ({
     children,
