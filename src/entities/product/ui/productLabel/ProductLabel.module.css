@@ -1,0 +1,19 @@
+.productLabelWrap{
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    width: 100%;
+}
+
+.productLabel{
+    margin-top: 4px;
+    margin-bottom: 4px;
+    width: 100%;
+    user-select: none;
+    overflow-wrap: break-word;
+}
+
+.checkedLabel{
+    color: gray;
+    text-decoration: line-through;
+}

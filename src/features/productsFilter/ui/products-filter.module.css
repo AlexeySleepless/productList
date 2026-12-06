@@ -1,0 +1,61 @@
+
+.flexGrow{
+    flex-grow: 1;
+}
+.filterItem{
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    min-height: 50px;
+    border: 1px solid rgba(0, 0, 0, 0.23);
+    border-radius: 4px;
+}
+
+.filterItemChecked{
+    border: 2px solid rgb(var(--color-value));
+}
+
+
+
+.filterItem:hover{
+    color: rgba(var(--color-value), 0.8);
+}
+
+.filterCheckbox{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    color: gray;
+    min-width: 30px;
+    min-height: 30px;
+    font-size: 1.5rem;
+    gap: 9px;
+}
+
+.filterCheckboxChecked{
+    color:  rgb(var(--color-value));
+}
+
+@media (pointer: coarse){
+    .container{
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling:touch ;
+    }
+    .container::-webkit-scrollbar{
+        display: none;
+    }
+    .filterItem:hover{
+        color: currentColor;
+    }
+    .filterItem:focus-visible{
+        color: currentColor;
+    }
+}

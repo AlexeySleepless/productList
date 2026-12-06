@@ -1,0 +1,5 @@
+.label{
+    min-width: 16px;
+    display: inline-flex;
+    justify-content: center;
+}

@@ -23,4 +23,16 @@ html {
 body {
     line-height: 1.5;
     min-height: 100%;
+    font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+button, label{
+    -webkit-tap-highlight-color: transparent;
+}
+
+ol, ul{
+    margin: 0;
+    padding: 0;
 }

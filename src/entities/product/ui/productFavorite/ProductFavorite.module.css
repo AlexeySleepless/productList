@@ -1,0 +1,35 @@
+.span{
+    font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.inputWrap{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 5px 9px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+    font-size: 1.8rem;
+    border-radius: 4px;
+    gap: 9px;
+}
+
+.checkedWrap{
+    background-color: #ff6b6b;
+    color: white;;
+}
+
+.checkBoxWrap{
+    min-width: 32px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
