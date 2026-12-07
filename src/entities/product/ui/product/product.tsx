@@ -5,7 +5,7 @@ import { classes as externalClasses } from '@shared/ui/styledListItem';
 import { Collapse } from '@mui/material';
 import { Button } from '@shared/ui/button';
 import { SvgIcon } from '@shared/ui/svgIcon';
-import classes from './Product.module.css';
+import classes from './product.module.css';
 import { ProductMarks } from '../productMarks/ProductMarks';
 
 export const Product: React.FunctionComponent<IProductProps> = ({

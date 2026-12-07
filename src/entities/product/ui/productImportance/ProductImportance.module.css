@@ -1,6 +1,6 @@
 .span{
     font-family: "Roboto", "Helvetica", "Arial", sans-serif;
-    font-weight: 400;
+    font-weight: 500;
     font-size: 1rem;
     line-height: 1.5;
 }
@@ -14,7 +14,7 @@
     cursor: pointer;
     padding: 5px 9px;
     transition: color 0.3s ease, background-color 0.3s ease;
-    color: #ffcf48;
+    color: #d4ba2b;
     border: 1px solid #ffcf48;
     font-size: 1.8rem;
     border-radius: 4px;
