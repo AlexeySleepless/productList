@@ -11,10 +11,8 @@ export const typeProductFilter = (
     }
     for (const filterType of filterTypeValues) {
         const compareType = product.type || '';
-        if (filterType) {
-            if (compareType === filterType) {
-                return true;
-            }
+        if (compareType === filterType) {
+            return true;
         }
     }
     return false;
