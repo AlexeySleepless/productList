@@ -7,7 +7,7 @@ export interface IProduct {
     favorite: boolean;
 }
 
-export interface IProductProps {
+export interface ProductParams {
     product: IProduct;
     updateAction?: React.ReactNode;
     deleteAction?: React.ReactNode;

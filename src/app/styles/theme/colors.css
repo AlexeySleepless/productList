@@ -1,0 +1,8 @@
+@theme inline {
+    --background-color-primary: var(--background-primary);
+    --background-color-entity-hover: var(--background-entity-hover);
+    --background-color-control-light: var(--background-control-light);
+    --text-color-primary: var(--text-primary);
+    --color-favorite: var(--app-favorite);
+    --color-important: var(--app-important);
+}

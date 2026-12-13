@@ -1,20 +1,19 @@
 import { ListItemIcon, ListItemText } from '@mui/material';
-import { classes as externalClasses } from '@shared/ui/styledListItem';
 import Add from '@mui/icons-material/Add';
-import classes from './CreateProduct.module.css';
+import { PRODUCT_CSS } from '@entities/product';
 
 interface ICreateProductInList
-    extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+    extends Pick<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> {
     label?: string;
 }
 
 export const CreateProductInList: React.FunctionComponent<
     ICreateProductInList
-> = ({ label, ...restProps }) => {
+> = ({ label, onClick }) => {
     return (
         <button
-            {...restProps}
-            className={`${externalClasses.listItem} ${classes.button}`}
+            onClick={onClick}
+            className={`${PRODUCT_CSS} border-none w-full shadow-item bg-control-light`}
         >
             <ListItemIcon
                 sx={{

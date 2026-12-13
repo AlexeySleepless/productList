@@ -1,13 +1,13 @@
-import { Product, type IProductProps } from '@entities/product';
+import { Product, type ProductParams } from '@entities/product';
 import { DeleteProduct } from '@features/deleteProduct';
 import { ToggleProduct } from '@features/toggleProduct';
-import React from 'react';
 import { useTriggerContext } from '../lib/triggerContext';
 
-export const BaseInteractionProduct: React.FunctionComponent<IProductProps> = ({
+export const BaseInteractionProduct = ({
     product,
-    ...restProps
-}) => {
+    updateAction,
+    infoUI,
+}: Omit<ProductParams, 'deleteAction' | 'toggleAction'>) => {
     const { triggerConfirm, triggerError } = useTriggerContext();
     const deleteAction = (
         <DeleteProduct
@@ -22,12 +22,11 @@ export const BaseInteractionProduct: React.FunctionComponent<IProductProps> = ({
     );
     return (
         <Product
-            {...{
-                product,
-                deleteAction,
-                toggleAction,
-                ...restProps,
-            }}
+            product={product}
+            updateAction={updateAction}
+            toggleAction={toggleAction}
+            deleteAction={deleteAction}
+            infoUI={infoUI}
         />
     );
 };

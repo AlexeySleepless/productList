@@ -1,0 +1,23 @@
+/* Значения тем. Меняются только здесь. */
+:root,
+[data-theme="light"] {
+    --background-primary: white;
+    --background-entity-hover: rgba(25,118,210, 0.15);
+    --background-control-light: rgba(25,118,210, 0.10);
+    --background-control-primary: #1976d2;
+    --text-primary: black;
+    --app-favorite: #ff6b6b;
+    --app-important: #ffcf48;
+    --text-important: #e8a90e;
+}
+
+[data-theme="dark"] {
+    --background-primary: black;
+    --background-entity-hover: rgba(25,118,210, 0.15);
+    --background-control-light: rgba(25,118,210, 0.10);
+    --background-control-primary: #1976d2;
+    --text-primary: white;
+    --app-favorite: #ff6b6b;
+    --app-important: #ffcf48;
+    --text-important: #e8a90e;
+}
