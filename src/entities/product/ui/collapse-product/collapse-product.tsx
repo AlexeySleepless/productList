@@ -21,15 +21,15 @@ export const CollapseProduct = ({
 
     const label = isExpanded ? 'Свернуть описание' : 'Открыть описание';
 
-    const iconCss = cx(`transition-transform ${DURATION_CSS}`, {
+    const iconCss = cx(`transition-transform flex ${DURATION_CSS}`, {
         'rotate-180': isExpanded,
     });
 
     const showAction = (
         <Button onClick={handleExpandClick} aria-label={label}>
-            <div className={iconCss}>
+            <span className={iconCss}>
                 <SvgIcon>{BUTTON_PATH}</SvgIcon>
-            </div>
+            </span>
         </Button>
     );
 

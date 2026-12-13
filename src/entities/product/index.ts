@@ -1,7 +1,7 @@
 export { productsApi } from './api/api';
 export { type IProduct, type ProductParams } from './model/types';
 export { PRODUCT_CSS } from './ui/product-layout';
-export { ProductLabel } from './ui/productLabel/ProductLabel';
+export { ProductLabel } from './ui/product-label';
 export { ProductTypeAutocomplete } from './ui/ProductTypeAutocoplete';
 export { ProductImportance } from './ui/productImportance/ProductImportance';
 export { useProductMutation } from './lib/useProductMutation';

@@ -1,6 +1,6 @@
 import { Product, type ProductParams } from '@entities/product';
 import { DeleteProduct } from '@features/deleteProduct';
-import { ToggleProduct } from '@features/toggleProduct';
+import { ToggleProduct } from '@features/toggle-product';
 import { useTriggerContext } from '../lib/triggerContext';
 
 export const BaseInteractionProduct = ({

@@ -1,4 +1,4 @@
-import { ListItemIcon, ListItemText } from '@mui/material';
+import { ListItemIcon } from '@mui/material';
 import Add from '@mui/icons-material/Add';
 import { PRODUCT_CSS } from '@entities/product';
 
@@ -27,18 +27,7 @@ export const CreateProductInList: React.FunctionComponent<
             >
                 <Add />
             </ListItemIcon>
-            <ListItemText
-                primary={label}
-                slotProps={{
-                    primary: {
-                        sx: {
-                            fontSize: '1rem',
-                            userSelect: 'none',
-                            textAlign: 'start',
-                        },
-                    },
-                }}
-            />
+            <span className="inline-flex items-center">{label}</span>
         </button>
     );
 };

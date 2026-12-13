@@ -1,4 +1,4 @@
-import { ProductLabel } from '../productLabel/ProductLabel';
+import { ProductLabel } from '../product-label';
 import { ProductMarks } from '../product-marks';
 import { PRODUCT_CSS } from './config';
 import type { ProductLayoutProps } from './types';
