@@ -4,5 +4,6 @@
 @import "./theme/token.css";
 @import "./theme/colors.css";
 @import "./theme/shadow.css";
+@import "./theme/scale.css";
 @import "./theme/typography.css";
 @import "./base.css";

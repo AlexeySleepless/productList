@@ -4,8 +4,9 @@
     --background-primary: white;
     --background-entity-hover: rgba(25,118,210, 0.15);
     --background-control-light: rgba(25,118,210, 0.10);
-    --background-control-primary: #1976d2;
+    --control-primary: #1976d2;
     --text-primary: black;
+    --text-secondary: white;
     --app-favorite: #ff6b6b;
     --app-important: #ffcf48;
     --text-important: #e8a90e;
@@ -15,8 +16,9 @@
     --background-primary: black;
     --background-entity-hover: rgba(25,118,210, 0.15);
     --background-control-light: rgba(25,118,210, 0.10);
-    --background-control-primary: #1976d2;
+    --control-primary: #1976d2;
     --text-primary: white;
+    --text-secondary: black;
     --app-favorite: #ff6b6b;
     --app-important: #ffcf48;
     --text-important: #e8a90e;
