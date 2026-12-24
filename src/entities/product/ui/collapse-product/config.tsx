@@ -3,3 +3,6 @@ export const BUTTON_PATH = (
 );
 
 export const DURATION_CSS = 'duration-200';
+
+export const EXCLUDE_SELECTORS =
+    'button, input, label, a, select, textarea, [role="button"]';

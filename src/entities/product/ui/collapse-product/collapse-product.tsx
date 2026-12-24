@@ -3,7 +3,7 @@ import { ProductLayout } from '../product-layout';
 import type { CollapseProductProps } from './types';
 import { Button } from '@shared/ui/button';
 import { SvgIcon } from '@shared/ui/svgIcon';
-import { BUTTON_PATH, DURATION_CSS } from './config';
+import { BUTTON_PATH, DURATION_CSS, EXCLUDE_SELECTORS } from './config';
 import { cx } from 'class-variance-authority';
 
 export const CollapseProduct = ({
@@ -39,7 +39,19 @@ export const CollapseProduct = ({
     });
 
     const info = (
-        <div className={collapsCSS}>
+        <div
+            className={collapsCSS}
+            onClick={event => {
+                const target = event.target;
+                if (
+                    target instanceof Element &&
+                    target.closest(EXCLUDE_SELECTORS)
+                ) {
+                    return;
+                }
+                setIsExpaned(false);
+            }}
+        >
             <div className="overflow-hidden min-h-0">{infoUI}</div>
         </div>
     );
