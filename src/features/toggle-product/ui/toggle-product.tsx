@@ -1,16 +1,15 @@
-import { DefaultCheckBox } from '@shared/ui/checkBox';
 import type { ToggleProductParams } from '../model/types';
-import classes from './ToggleProduct.module.css';
 import { useToggleProduct } from '../lib/use-toggle-product';
+import { CheckBox } from '@shared/ui/checkbox';
 
 export const ToggleProduct = (params: ToggleProductParams) => {
     const { isChecked, onChange } = useToggleProduct(params);
 
     return (
-        <DefaultCheckBox
+        <CheckBox
             checked={isChecked}
             onChange={onChange}
-            checkedClassName={classes.checked}
+            checkboxType={isChecked ? 'secondary' : 'primary-alternative'}
         />
     );
 };

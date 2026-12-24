@@ -6,6 +6,8 @@
     --text-color-secondary: var(--text-secondary);
     --text-color-important: var(--text-important);
     --color-control-primary: var(--control-primary);
+    --color-control-primary-alternative: var(--control-primary-alternative);
+    --color-control-secondary: var(--control-secondary);
     --color-favorite: var(--app-favorite);
     --color-important: var(--app-important);
 }
