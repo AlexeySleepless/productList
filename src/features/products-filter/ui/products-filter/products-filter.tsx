@@ -1,7 +1,7 @@
 //import { Tune } from '@mui/icons-material';
 import { useState } from 'react';
 import type { FilterKey, ProductsFilterProps } from '../../model/types';
-import { FilterDrawer } from './../filter-drawer';
+import { FilterDrawer } from '../filter-drawer';
 import {
     ACTIVE_PANEL_CSS,
     CHIP_CONTAINER_CSS,

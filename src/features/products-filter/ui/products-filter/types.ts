@@ -1,7 +1,7 @@
 import type {
     FilterKey,
     FilterValues,
-} from '@features/productsFilter/model/types';
+} from '@features/products-filter/model/types';
 import type { FilterPanelProps } from '../types';
 
 export type ActiveKey = FilterKey | '';

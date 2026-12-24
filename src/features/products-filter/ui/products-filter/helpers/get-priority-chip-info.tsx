@@ -1,4 +1,4 @@
-import type { FilterValues } from '@features/productsFilter/model/types';
+import type { FilterValues } from '@features/products-filter/model/types';
 import { FilterChipLabel } from '../entities/filter-chip-label';
 
 export const getPriorityChipInfo = (

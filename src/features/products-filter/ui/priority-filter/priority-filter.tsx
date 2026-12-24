@@ -1,9 +1,8 @@
 import type { FilterPanelProps } from '../types';
 import { FilterPanelButtons } from '../filter-panel-buttons';
-import { CONTAINER_CSS, FILTER_CONFIG } from './config';
-import { Box, Stack, Typography } from '@mui/material';
+import { FILTER_CONFIG } from './config';
 import { SingleChoice } from './entitites/single-choice';
-import type { PriorityKeys } from '@features/productsFilter/model/types';
+import type { PriorityKeys } from '@features/products-filter/model/types';
 import { useState } from 'react';
 import type { PriorityFilterValues } from './types';
 
@@ -41,25 +40,27 @@ export const PriorityFilters = ({
     };
     return (
         <>
-            <div className={CONTAINER_CSS}>
-                <Stack direction="column" spacing={4}>
-                    {FILTER_CONFIG.map(({ key, label, options }) => {
+            <div className="flex-grow">
+                <div className="flex flex-col gap-4">
+                    {FILTER_CONFIG.map(({ key, label, options, chipType }) => {
                         return (
-                            <Box key={key}>
-                                <Typography variant="subtitle2">
+                            <div key={key} className="flex flex-col gap-1">
+                                <span className="font-medium text-base leading-norma">
                                     {label}
-                                </Typography>
+                                </span>
                                 <SingleChoice
                                     options={options}
                                     value={current[key]}
                                     onChange={value => {
                                         handleToggle(key, value);
                                     }}
+                                    chipType={chipType}
+                                    name={key}
                                 />
-                            </Box>
+                            </div>
                         );
                     })}
-                </Stack>
+                </div>
             </div>
             <FilterPanelButtons
                 onSave={applyNewData}

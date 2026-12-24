@@ -1,7 +1,7 @@
 import type { ActiveKey } from '../types';
 import { FILTERS_DATA } from '../config';
 import type { FilterPanelProps } from '../../types';
-import { resetFilter } from '@features/productsFilter/lib/reset-filter';
+import { resetFilter } from '@features/products-filter/lib/reset-filter';
 
 export const ActivePanel = ({
     activeKey,

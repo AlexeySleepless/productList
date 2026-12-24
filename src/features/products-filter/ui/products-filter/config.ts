@@ -1,4 +1,4 @@
-import type { FilterKey } from '@features/productsFilter/model/types';
+import type { FilterKey } from '@features/products-filter/model/types';
 import { TypeFilters } from '../type-filters';
 import type { FilterPanelsConfig } from './types';
 import { PriorityFilters } from '../priority-filter';

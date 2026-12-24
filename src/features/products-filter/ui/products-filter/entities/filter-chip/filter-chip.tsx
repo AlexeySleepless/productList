@@ -3,7 +3,7 @@ import { CHIP_SX } from '../../config';
 import Add from '@mui/icons-material/Add';
 import type { FilterChipProps } from './types';
 import { getChipInfo } from './helpers/get-chip-info';
-import { resetFilter } from '@features/productsFilter/lib/reset-filter';
+import { resetFilter } from '@features/products-filter/lib/reset-filter';
 import { LABEL_CSS } from './config';
 
 export const FilterChip = ({

@@ -1,7 +1,7 @@
 import type {
     FilterKey,
     ProductsFilterProps,
-} from '@features/productsFilter/model/types';
+} from '@features/products-filter/model/types';
 
 export interface FilterChipProps extends ProductsFilterProps {
     onClick: () => void;

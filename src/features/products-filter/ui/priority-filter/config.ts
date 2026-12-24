@@ -1,7 +1,4 @@
-import classes from '../products-filter.module.css';
 import type { PriorityFilterConfig, PriorityOptions } from './types';
-
-export const CONTAINER_CSS = classes.flexGrow;
 
 const ImportantOptions: PriorityOptions = [
     {
@@ -33,6 +30,16 @@ const FavoriteOptions: PriorityOptions = [
 ];
 
 export const FILTER_CONFIG: PriorityFilterConfig[] = [
-    { key: 'important', label: 'Избранное', options: ImportantOptions },
-    { key: 'favorite', label: 'Любимое', options: FavoriteOptions },
+    {
+        key: 'important',
+        label: 'Избранное',
+        options: ImportantOptions,
+        chipType: 'important',
+    },
+    {
+        key: 'favorite',
+        label: 'Любимое',
+        options: FavoriteOptions,
+        chipType: 'favorite',
+    },
 ];
