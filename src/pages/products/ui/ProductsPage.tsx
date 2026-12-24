@@ -13,7 +13,7 @@ import {
 import { useAppSelector } from '@shared/lib/store';
 import { ProductsControl } from '@widgets/productsControls';
 import { searchFunc } from '@features/productsSearch';
-import { productFiltration } from '@features/productsFilter';
+import { productFiltration } from '@features/products-filter';
 
 export const ProductsPage: React.FunctionComponent = () => {
     const searchQuery = useAppSelector(

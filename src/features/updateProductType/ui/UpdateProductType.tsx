@@ -22,7 +22,7 @@ export const UpdateProductType: React.FunctionComponent<
 
     return (
         <ProductTypeAutocomplete
-            productType={product.type}
+            type={product.type}
             applyNewType={applyNewType}
         />
     );

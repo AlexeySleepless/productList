@@ -1,4 +1,4 @@
-import type { FilterValues } from '@features/productsFilter';
+import type { FilterValues } from '@features/products-filter';
 
 export interface IControls {
     searchQuery: string;

@@ -1,4 +1,4 @@
-export type ChangeProperites<
+export type ChangeProperties<
     T extends object,
     M extends { [_K in keyof M]: _K extends keyof T ? unknown : never },
 > = {

@@ -90,15 +90,6 @@ export const CreateProduct: React.FunctionComponent<IСreateProductProps> = ({
                         }
                     }}
                 />
-                <ProductTypeAutocomplete
-                    productType={data.type}
-                    applyNewType={(type: string) => {
-                        setData(data => ({
-                            ...data,
-                            type,
-                        }));
-                    }}
-                />
 
                 <Box
                     sx={{
@@ -108,8 +99,8 @@ export const CreateProduct: React.FunctionComponent<IСreateProductProps> = ({
                     }}
                 >
                     <ProductImportance
-                        productImportance={data.important}
-                        applyNewImportance={(value: boolean) => {
+                        value={data.important}
+                        onChange={(value: boolean) => {
                             setData(data => ({
                                 ...data,
                                 important: value,
@@ -117,11 +108,20 @@ export const CreateProduct: React.FunctionComponent<IСreateProductProps> = ({
                         }}
                     />
                     <ProductFavorite
-                        productFavorite={data.favorite}
-                        applyNewFavorite={(value: boolean) => {
+                        value={data.favorite}
+                        onChange={(value: boolean) => {
                             setData(data => ({
                                 ...data,
                                 favorite: value,
+                            }));
+                        }}
+                    />
+                    <ProductTypeAutocomplete
+                        type={data.type}
+                        applyNewType={(type: string) => {
+                            setData(data => ({
+                                ...data,
+                                type,
                             }));
                         }}
                     />

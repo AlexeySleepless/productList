@@ -1,9 +1,10 @@
 export { productsApi } from './api/api';
-export type { IProduct, IProductProps } from './model/types';
-export { Product } from './ui/product/product';
-export { ProductLabel } from './ui/productLabel/ProductLabel';
-export { ProductTypeAutocomplete } from './ui/ProductTypeAutocoplete';
-export { ProductImportance } from './ui/productImportance/ProductImportance';
+export { type IProduct, type ProductParams } from './model/types';
+export { PRODUCT_CSS } from './ui/product-layout';
+export { ProductLabel } from './ui/product-label';
+export { ProductTypeAutocomplete } from './ui/product-type-autocomplete/product-type-autocomplete';
+export { ProductImportance } from './ui/product-importance';
 export { useProductMutation } from './lib/useProductMutation';
-export { ProductFavorite } from './ui/productFavorite/ProductFavorite';
+export { ProductFavorite } from './ui/product-favorite';
 export { useUnicTypes } from './lib/useUnicTypes';
+export { Product } from './ui/product';

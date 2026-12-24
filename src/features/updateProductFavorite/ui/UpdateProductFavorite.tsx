@@ -19,10 +19,5 @@ export const UpdateProductFavorite: React.FunctionComponent<
         errorMessage,
     );
 
-    return (
-        <ProductFavorite
-            productFavorite={product.favorite}
-            applyNewFavorite={applyNewFlag}
-        />
-    );
+    return <ProductFavorite value={product.favorite} onChange={applyNewFlag} />;
 };

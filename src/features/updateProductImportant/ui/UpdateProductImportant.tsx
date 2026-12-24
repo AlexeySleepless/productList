@@ -21,8 +21,8 @@ export const UpdateProductImportant: React.FunctionComponent<
 
     return (
         <ProductImportance
-            productImportance={product.important}
-            applyNewImportance={applyNewFlag}
+            value={product.important}
+            onChange={applyNewFlag}
         />
     );
 };

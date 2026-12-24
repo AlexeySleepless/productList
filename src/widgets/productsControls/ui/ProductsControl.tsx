@@ -1,7 +1,7 @@
 import { ProductsSearch } from '@features/productsSearch';
 import { useAppDispatch, useAppSelector } from '@shared/lib/store';
 import { productsControlSlice } from '../model/productsControlReducer';
-import { ProductsFilter } from '@features/productsFilter';
+import { ProductsFilter } from '@features/products-filter';
 
 export const ProductsControl: React.FunctionComponent = () => {
     const searchQuery = useAppSelector(

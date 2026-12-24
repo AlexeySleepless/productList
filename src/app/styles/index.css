@@ -1,0 +1,9 @@
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "tailwindcss";
+@import "./theme/token.css";
+@import "./theme/colors.css";
+@import "./theme/shadow.css";
+@import "./theme/scale.css";
+@import "./theme/typography.css";
+@import "./base.css";
