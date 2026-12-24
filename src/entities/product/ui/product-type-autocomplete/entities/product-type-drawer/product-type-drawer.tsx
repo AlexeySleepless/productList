@@ -4,6 +4,7 @@ import { Autocomplete } from '@shared/ui/autocomplete';
 import { useModalHistory } from '@shared/lib';
 import { useState } from 'react';
 import type { ProductTypeDrawerProps } from './types';
+import { DRAWER_SLOT_PROPS, DRAWER_SX } from './config';
 
 export const ProductTypeDrawer = ({
     type,
@@ -28,11 +29,8 @@ export const ProductTypeDrawer = ({
             open={open}
             anchor="top"
             onClose={onClose}
-            sx={{
-                '& .MuiDrawer-paper': {
-                    overflow: 'visible',
-                },
-            }}
+            sx={DRAWER_SX}
+            slotProps={DRAWER_SLOT_PROPS}
         >
             <div className="p-2 flex flex-col">
                 <Autocomplete

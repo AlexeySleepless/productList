@@ -1,3 +1,4 @@
+export { showModal } from './helpers/show-modal';
 export { handleEnterKey } from './helpers/handle-enter-key';
 export { assignTruthy } from './helpers/assign-truthy';
 export type { ChangeProperties } from './types';
